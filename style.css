@@ -1,0 +1,58 @@
+/* Global Reset & Typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Prevent unwanted vertical scrolling (Bulletproof method) */
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; 
+    background-color: #000;
+}
+
+/* Fullscreen Map Canvas rigidly anchored to the window */
+#map {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #000; /* Deep space black for empty areas */
+}
+
+/* Glassmorphism Telemetry HUD Panel */
+.telemetry-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-width: 220px;
+}
+
+.telemetry-panel h2 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    color: #38bdf8;
+}
+
+.telemetry-panel p {
+    font-size: 0.9rem;
+    margin: 6px 0;
+}
+
+/* Simple ISS Icon Style with Bright Yellow Neon Filter */
+.iss-icon-bright {
+    filter: drop-shadow(0 0 5px #FFFF00) brightness(200%);
+    transition: transform 0.1s linear;
+}

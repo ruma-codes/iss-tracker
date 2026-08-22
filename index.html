@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISS Live Tracker</title>
+    <!-- Leaflet Mapping Library CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Custom Application Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Fullscreen Map Container -->
+    <div id="map"></div>
+
+    <!-- Telemetry HUD Panel -->
+    <div class="telemetry-panel">
+        <h2>🛰️ ISS Live Telemetry</h2>
+        <p><strong>Latitude:</strong> <span id="lat">Loading...</span></p>
+        <p><strong>Longitude:</strong> <span id="lon">Loading...</span></p>
+        <p><strong>Altitude:</strong> <span id="alt">Loading...</span> km</p>
+        <p><strong>Velocity:</strong> <span id="vel">Loading...</span> km/h</p>
+    </div>
+
+    <!-- Leaflet JS and Main Application Script -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
