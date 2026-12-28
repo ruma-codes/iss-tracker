@@ -1,58 +1,383 @@
-/* Global Reset & Typography */
+/* 1. Global Reset and Fullscreen Map */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Prevent unwanted vertical scrolling (Bulletproof method) */
-html, body {
+html,
+body,
+#map {
     width: 100%;
     height: 100%;
-    overflow: hidden; 
-    background-color: #000;
+    overflow: hidden;
+    background: #070f1c;
 }
 
-/* Fullscreen Map Canvas rigidly anchored to the window */
-#map {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: #000; /* Deep space black for empty areas */
-}
-
-/* Glassmorphism Telemetry HUD Panel */
-.telemetry-panel {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    z-index: 1000;
-    background: rgba(15, 23, 42, 0.85);
+body {
+    font: 15px 'Segoe UI', Tahoma, sans-serif;
     color: #f8fafc;
-    padding: 16px 20px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* 2. Floating Controls and Translucent Panels */
+#controls {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    z-index: 1000;
+    display: grid;
+    gap: 10px;
+    width: min(292px, calc(100% - 84px));
+    max-height: calc(100% - 48px);
+    overflow: auto;
+    scrollbar-width: thin;
+}
+
+.panel {
+    background: rgba(15, 23, 42, 0.91);
     border-radius: 12px;
+    padding: 16px 18px;
     backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    min-width: 220px;
 }
 
-.telemetry-panel h2 {
+/* 3. Telemetry and Overflight Readings */
+h2 {
     font-size: 1.1rem;
-    margin-bottom: 12px;
-    color: #38bdf8;
+    color: #54ceff;
 }
 
-.telemetry-panel p {
-    font-size: 0.9rem;
-    margin: 6px 0;
+dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px;
+    margin: 12px 0 6px;
+    font-size: 14px;
 }
 
-/* Simple ISS Icon Style with Bright Yellow Neon Filter */
+dt,
+small {
+    color: #c3d1e4;
+}
+
+dd {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+small {
+    font-size: 12px;
+}
+
+#live-status:empty {
+    display: none;
+}
+
+/* 4. Shared Layout, Buttons and Keyboard Focus */
+header,
+#open,
+.legend {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+button,
+input {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    border-radius: 7px;
+}
+
+button {
+    cursor: pointer;
+    background: #164566;
+    padding: 10px;
+    font-weight: 600;
+}
+
+button:hover,
+#open:hover,
+li[aria-selected='true'],
+li:hover {
+    background: #235d85;
+}
+
+:focus-visible {
+    outline: 2px solid #54ceff;
+    outline-offset: -2px;
+}
+
+/* 5. Country Search and Autocomplete */
+#open {
+    color: #7ddcff;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px;
+}
+
+#close {
+    background: transparent;
+    padding: 0 6px;
+    font-size: 25px;
+    line-height: 30px;
+}
+
+#close:hover {
+    color: #54ceff;
+}
+
+input {
+    width: 100%;
+    background: #081426;
+    border: 1px solid #54718c;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+input::placeholder {
+    color: #a4b7c9;
+}
+
+#suggestions {
+    list-style: none;
+    max-height: 22vh;
+    overflow-y: auto;
+    background: #101f36;
+    margin-bottom: 10px;
+}
+
+li {
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* 6. Prediction Status and Countdown */
+#status {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+#countdown {
+    font-size: 26px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #77dcff;
+    margin-top: 3px;
+}
+
+/* 7. Live Track, Predicted Track and Country Legend */
+.legend {
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.legend span::before {
+    content: '';
+    display: inline-block;
+    vertical-align: middle;
+    width: 15px;
+    border-top: 3px solid yellow;
+    margin-right: 4px;
+}
+
+.legend span:nth-child(2)::before {
+    border-top: 3px dashed #38bdf8;
+}
+
+.legend span:last-child::before {
+    border-color: #57f59a;
+}
+
+/* 8. Map Navigation and Retry Controls */
+#back,
+#focus-pass,
+#retry {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#back {
+    border: 1px solid #4d718c;
+    background: transparent;
+}
+
+#back:hover {
+    background: #193552;
+}
+
+/* 9. ISS Icon Glow and Entry and Exit Labels */
 .iss-icon-bright {
-    filter: drop-shadow(0 0 5px #FFFF00) brightness(200%);
+    filter: drop-shadow(0 0 5px yellow) brightness(200%);
     transition: transform 0.1s linear;
+}
+
+.leaflet-tooltip.pass-label {
+    background: #091a2b;
+    color: white;
+    border: none;
+    font-weight: 600;
+}
+
+/* 10. Compact Layout for Phones and Short Screens */
+@media (max-width: 700px), (max-height: 640px) {
+    #controls {
+        right: 10px;
+        top: 10px;
+        max-height: calc(100% - 36px);
+    }
+
+    /* Move the predictor below the visible track and hide the telemetry panel while searching. */
+    #controls.searching {
+        width: min(340px, calc(100% - 20px));
+        top: auto;
+        bottom: 24px;
+        max-height: 53%;
+    }
+
+    .searching .telemetry-panel {
+        display: none;
+    }
+
+    .panel {
+        padding: 10px 14px;
+    }
+
+    dl {
+        gap: 3px;
+        margin: 6px 0;
+    }
+
+    input,
+    #back,
+    #focus-pass {
+        padding: 8px;
+        margin-top: 6px;
+    }
+
+    #countdown {
+        font-size: 21px;
+    }
+
+    .legend {
+        margin-top: 6px;
+    }
+}
+
+/* 11. Fullscreen Globe and Map Selector */
+#globe {
+    position: absolute;
+    inset: 0;
+    z-index: 500;
+    background: #02050c;
+}
+
+body.in-space #map {
+    visibility: hidden;
+}
+
+#view-switch,
+#globe-tools {
+    position: absolute;
+    z-index: 1001;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(10, 21, 39, 0.94);
+    border: 1px solid rgba(180, 214, 240, 0.32);
+    border-radius: 12px;
+}
+
+#view-switch {
+    top: 12px;
+    left: 58px;
+}
+
+.in-space #view-switch {
+    left: 16px;
+}
+
+#globe-tools {
+    top: 12px;
+    left: 139px;
+}
+
+#view-switch button,
+#globe-tools button {
+    background: transparent;
+    color: #dbeafe;
+    padding: 9px 13px;
+    font-size: 14px;
+}
+
+#view-switch button:hover,
+#globe-tools button:hover {
+    background: #235d85;
+}
+
+#view-switch button[aria-pressed='true'],
+#globe-tools button[aria-pressed='true'] {
+    background: #7ddcff;
+    color: #061928;
+}
+
+#mode-3d[aria-busy='true'] {
+    cursor: progress;
+    color: #7ddcff;
+}
+
+#view-message {
+    position: absolute;
+    bottom: 42px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 90vw;
+    width: max-content;
+    text-align: center;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 1010;
+}
+
+/* 12. Keep the 3D Controls Clear of the Telemetry and Search Panels */
+@media (max-width: 740px), (max-height: 640px) {
+    #view-switch,
+    .in-space #view-switch {
+        left: 10px;
+        top: 90px;
+        flex-direction: column;
+    }
+
+    .in-space #view-switch {
+        top: 10px;
+    }
+
+    #globe-tools {
+        top: auto;
+        left: 10px;
+        bottom: 34px;
+    }
+
+    .in-space:has(.searching) #globe-tools {
+        top: 10px;
+        bottom: auto;
+        left: 79px;
+    }
+
+    #globe-tools button {
+        font-size: 13px;
+        padding: 10px 8px;
+    }
+
+    #view-message {
+        bottom: auto;
+        top: 36%;
+    }
 }
